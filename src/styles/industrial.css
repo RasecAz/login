@@ -1,0 +1,192 @@
+/* ProjectHeaven.AI - Industrial Design Styles */
+
+/* Custom color variables */
+:root {
+  --charcoal-bg: #0D0D0D;
+  --electric-cyan: #00FBFF;
+  --amber-accent: #FFFB00;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+}
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Cyan glow effect */
+.cyan-glow {
+  text-shadow: 0 0 10px rgba(0, 251, 255, 0.5);
+}
+
+.cyan-glow-strong {
+  text-shadow: 0 0 20px rgba(0, 251, 255, 0.8);
+  filter: drop-shadow(0 0 10px rgba(0, 251, 255, 0.6));
+}
+
+/* Amber glow effect */
+.amber-glow {
+  text-shadow: 0 0 15px rgba(255, 251, 0, 0.7);
+  filter: drop-shadow(0 0 8px rgba(255, 251, 0, 0.5));
+}
+
+/* Diagonal corner button */
+.diagonal-button {
+  position: relative;
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+  background: linear-gradient(135deg, rgba(0, 251, 255, 0.1) 0%, rgba(0, 251, 255, 0.05) 100%);
+  border: 1px solid rgba(0, 251, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.diagonal-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(0, 251, 255, 0.3) 0%, rgba(0, 251, 255, 0.2) 100%);
+  border-color: var(--electric-cyan);
+  box-shadow: 
+    0 0 20px rgba(0, 251, 255, 0.4),
+    inset 0 0 20px rgba(0, 251, 255, 0.1);
+}
+
+.diagonal-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Input with cyan underline */
+.cyber-input {
+  background: rgba(30, 30, 30, 0.5);
+  border: none;
+  border-bottom: 2px solid rgba(0, 251, 255, 0.3);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+}
+
+.cyber-input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.cyber-input:focus {
+  outline: none;
+  border-bottom-color: var(--electric-cyan);
+  box-shadow: 0 4px 12px rgba(0, 251, 255, 0.2);
+  background: rgba(40, 40, 40, 0.6);
+}
+
+/* Monospace labels */
+.tech-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(0, 251, 255, 0.8);
+}
+
+/* Separator line */
+.tech-separator {
+  position: relative;
+  text-align: center;
+  margin: 24px 0;
+}
+
+.tech-separator::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 251, 255, 0.3) 50%,
+    transparent 100%
+  );
+}
+
+.tech-separator span {
+  position: relative;
+  background: var(--charcoal-bg);
+  padding: 0 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: rgba(0, 251, 255, 0.5);
+}
+
+/* Social auth buttons */
+.social-button {
+  background: rgba(30, 30, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.social-button:hover:not(:disabled) {
+  background: rgba(40, 40, 40, 0.8);
+  border-color: rgba(0, 251, 255, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 251, 255, 0.1);
+}
+
+/* Link styles */
+.cyber-link {
+  color: rgba(0, 251, 255, 0.7);
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+}
+
+.cyber-link:hover {
+  color: var(--electric-cyan);
+  text-shadow: 0 0 8px rgba(0, 251, 255, 0.5);
+  text-decoration: none;
+}
+
+/* Accent link (register) */
+.accent-link {
+  color: var(--electric-cyan);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.accent-link:hover {
+  text-shadow: 0 0 12px rgba(0, 251, 255, 0.8);
+  transform: translateX(4px);
+}
+
+/* Loading state */
+.loading-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Icon glow animations */
+.icon-glow-cyan {
+  filter: drop-shadow(0 0 8px rgba(0, 251, 255, 0.6));
+}
+
+.icon-glow-amber {
+  filter: drop-shadow(0 0 10px rgba(255, 251, 0, 0.7));
+}
